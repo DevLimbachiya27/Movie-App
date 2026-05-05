@@ -1,0 +1,60 @@
+<%- include('header') %>
+
+<main class="main-content">
+    <section class="hero-section">
+        <div class="hero-background-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Unlimited movies, TV shows, and more</h1>
+            <p class="hero-subtitle">Start watching for free. Cancel anytime.</p>
+            <p class="hero-cta-text">Ready to begin your streaming experience? Enter your email to get started.</p>
+
+            <div class="email-signup">
+                <input type="email" class="email-input" placeholder="Your email address" aria-label="Email address">
+                <button class="get-started-btn">Start Streaming</button>
+            </div>
+            <p class="email-note">No commitment. Cancel online at any time.</p>
+        </div>
+    </section>
+
+    <section class="movies-section">
+        <div class="section-header">
+            <h2 class="section-title">Currently Trending</h2>
+            <div class="section-nav">
+                <button class="trend-prev" aria-label="Previous movies">←</button>
+                <button class="trend-next" aria-label="Next movies">→</button>
+            </div>
+        </div>
+
+        <div class="movies-grid">
+            <% if (movies && movies.length > 0) { %>
+                <% movies.forEach(function(movie, index) { %>
+                    <a href="/movie/<%= movie._id %>" class="movie-card-link">
+                        <div class="movie-card">
+                            <div class="movie-poster-wrapper">
+                                <img src="<%= movie.thumbnail %>" alt="<%= movie.name %> poster" class="movie-poster" onerror="this.src='https://via.placeholder.com/200x280?text=No+Image'">
+                                <div class="rank-badge"><%= index + 1 %></div>
+                                <div class="play-overlay">
+                                    <span class="play-icon">▶</span>
+                                </div>
+                            </div>
+                            <div class="movie-info">
+                                <h3 class="movie-title"><%= movie.name %></h3>
+                                <div class="movie-meta">
+                                    <span class="movie-year"><%= movie.year %></span>
+                                    <span class="movie-genre"><%= movie.genre ? movie.genre[0] : 'Drama' %></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                <% }); %>
+            <% } else { %>
+                <div class="no-movies-message">
+                    <p>No movies available at the moment.</p>
+                    <a href="/add-movie" class="add-first-btn">Add your first movie</a>
+                </div>
+            <% } %>
+        </div>
+    </section>
+</main>
+
+<%- include('footer') %>

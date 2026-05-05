@@ -1,0 +1,107 @@
+<%- include('header') %>
+
+<div class="movie-library-section">
+    <div class="library-header">
+        <h1 class="library-title">Movie Library</h1>
+        <p class="library-subtitle">Browse and manage your complete movie collection</p>
+    </div>
+
+    <% if (movies.length === 0) { %>
+        <div class="empty-library">
+            <div class="empty-state">
+                <p class="empty-message">Your movie library is empty</p>
+                <p class="empty-hint">Start building your collection by adding your first movie</p>
+                <a href="/add-movie" class="empty-add-btn">Add a Movie</a>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="library-stats">
+            <span class="total-count">Total Movies: <%= movies.length %></span>
+            <div class="view-options">
+                <button class="view-grid-btn" aria-label="Grid view">⊞</button>
+                <button class="view-list-btn active" aria-label="List view">☰</button>
+            </div>
+        </div>
+        
+        <div class="table-wrapper">
+            <table class="movie-library-table">
+                <thead>
+                    <tr>
+                        <th class="col-rank">Rank</th>
+                        <th class="col-poster">Cover</th>
+                        <th class="col-title">Title</th>
+                        <th class="col-genre">Genre</th>
+                        <th class="col-year">Year</th>
+                        <th class="col-desc">Synopsis</th>
+                        <th class="col-actions">Manage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% for(var i = 0; i < movies.length; i++) { 
+                        var currentMovie = movies[i];
+                        var rankNumber = i + 1;
+                    %>
+                        <tr class="movie-row">
+                            <td class="rank-cell">
+                                <span class="rank-number"><%= rankNumber %></span>
+                            </td>
+                            <td class="poster-cell">
+                                <img src="<%= currentMovie.thumbnail %>" alt="<%= currentMovie.name %> poster" class="movie-thumbnail" onerror="this.src='https://via.placeholder.com/60x85?text=No+Image'">
+                            </td>
+                            <td class="title-cell">
+                                <div class="movie-title-info">
+                                    <strong class="movie-title-text"><%= currentMovie.name %></strong>
+                                </div>
+                            </td>
+                            <td class="genre-cell">
+                                <div class="genre-tags">
+                                    <% 
+                                        var genreArray = currentMovie.genre;
+                                        for(var j = 0; j < genreArray.length && j < 2; j++) { 
+                                    %>
+                                        <span class="genre-badge"><%= genreArray[j] %></span>
+                                    <% } 
+                                        if(genreArray.length > 2) { 
+                                    %>
+                                        <span class="genre-more">+<%= genreArray.length - 2 %></span>
+                                    <% } %>
+                                </div>
+                            </td>
+                            <td class="year-cell">
+                                <span class="year-badge"><%= currentMovie.year %></span>
+                            </td>
+                            <td class="desc-cell">
+                                <div class="description-preview">
+                                    <%= currentMovie.description.length > 80 ? currentMovie.description.substring(0, 80) + '...' : currentMovie.description %>
+                                </div>
+                            </td>
+                            <td class="actions-cell">
+                                <div class="action-group">
+                                    <a href="/edit-movie/<%= currentMovie._id %>" class="action-btn edit-btn">Edit</a>
+                                    <a href="/delete-movie/<%= currentMovie._id %>" class="action-btn delete-btn" onclick="return confirmDelete()">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="library-footer">
+            <div class="pagination-placeholder">
+                Showing <%= movies.length %> movie<%= movies.length !== 1 ? 's' : '' %>
+            </div>
+            <div class="add-quick-link">
+                <a href="/add-movie" class="quick-add-link">+ Add New Movie</a>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<script>
+    function confirmDelete() {
+        return confirm('Are you sure you want to remove this movie from your library? This action cannot be undone.');
+    }
+</script>
+
+<%- include('footer') %>

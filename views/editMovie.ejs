@@ -1,0 +1,71 @@
+<%- include('header') %>
+
+<div class="edit-movie-container">
+    <div class="form-header">
+        <h1 class="form-title">Edit Movie</h1>
+        <p class="form-subtitle">Update the movie details below</p>
+    </div>
+
+    <form action="/update-movie/<%= movie._id %>" method="POST" class="movie-form">
+        <div class="form-group">
+            <label for="movieName">Movie Title</label>
+            <input type="text" id="movieName" name="name" value="<%= movie.name %>" class="form-control">
+            <span class="field-hint">Edit the movie title if needed</span>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="movieGenre">Genre Category</label>
+                <select id="movieGenre" name="genre" class="form-control">
+                    <option value="Action" <%= movie.genre && movie.genre[0] === 'Action' ? 'selected' : '' %>>Action</option>
+                    <option value="Comedy" <%= movie.genre && movie.genre[0] === 'Comedy' ? 'selected' : '' %>>Comedy</option>
+                    <option value="Drama" <%= movie.genre && movie.genre[0] === 'Drama' ? 'selected' : '' %>>Drama</option>
+                    <option value="Horror" <%= movie.genre && movie.genre[0] === 'Horror' ? 'selected' : '' %>>Horror</option>
+                    <option value="Romance" <%= movie.genre && movie.genre[0] === 'Romance' ? 'selected' : '' %>>Romance</option>
+                    <option value="Thriller" <%= movie.genre && movie.genre[0] === 'Thriller' ? 'selected' : '' %>>Thriller</option>
+                    <option value="Sci-Fi" <%= movie.genre && movie.genre[0] === 'Sci-Fi' ? 'selected' : '' %>>Science Fiction</option>
+                    <option value="Animation" <%= movie.genre && movie.genre[0] === 'Animation' ? 'selected' : '' %>>Animation</option>
+                    <option value="Documentary" <%= movie.genre && movie.genre[0] === 'Documentary' ? 'selected' : '' %>>Documentary</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="releaseYear">Release Year</label>
+                <input type="text" id="releaseYear" name="year" value="<%= movie.year %>" class="form-control">
+                <span class="field-hint">Enter 4-digit year</span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="movieDesc">Movie Description</label>
+            <textarea id="movieDesc" name="description" class="form-control" rows="4"><%= movie.description %></textarea>
+            <span class="field-hint">Update the plot summary</span>
+        </div>
+        <div class="form-group">
+            <label for="thumbnailUrl">Thumbnail Image URL</label>
+            <input type="text" id="thumbnailUrl" name="thumbnail" value="<%= movie.thumbnail %>" class="form-control">
+            <span class="field-hint">Square or portrait image for the poster</span>
+        </div>
+        <div class="form-group">
+            <label for="bannerUrl">Banner Image URL</label>
+            <input type="text" id="bannerUrl" name="banner" value="<%= movie.banner %>" class="form-control">
+            <span class="field-hint">Wide landscape image for the hero section</span>
+        </div>
+        <div class="image-preview-section">
+            <p class="preview-label">Current Images</p>
+            <div class="preview-row">
+                <div class="preview-item">
+                    <span class="preview-type">Thumbnail</span>
+                    <img src="<%= movie.thumbnail %>" alt="Thumbnail preview" class="preview-thumb" onerror="this.src='https://via.placeholder.com/100x150?text=No+Image'">
+                </div>
+                <div class="preview-item">
+                    <span class="preview-type">Banner</span>
+                    <div class="banner-preview" style="background-image: url('<%= movie.banner %>'); background-size: cover; background-position: center; width: 100px; height: 56px; border-radius: 6px;" onerror="this.style.backgroundImage='url(https://via.placeholder.com/100x56?text=No+Image)'"></div>
+                </div>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">Update Movie</button>
+            <a href="/view-movie" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<%- include('footer') %>

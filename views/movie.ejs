@@ -1,0 +1,89 @@
+<%- include('header') %>
+
+<main class="movie-detail-page">
+  <div class="movie-container">
+    <div class="movie-detail-card">
+      
+      <div class="detail-header">
+        <a href="/" class="back-button">
+          <span class="back-arrow">←</span> Back to Home
+        </a>
+      </div>
+
+      <div class="movie-hero-section">
+        <div class="movie-background" style="background-image: url('<%= movie.banner %>');">
+          <div class="background-overlay"></div>
+          
+          <div class="movie-info-overlay">
+            <div class="movie-title-section">
+              <h1 class="detail-movie-title"><%= movie.name %></h1>
+              
+              <div class="detail-meta-tags">
+                <span class="detail-year"><%= movie.year %></span>
+                <% 
+                  var genreList = movie.genre;
+                  for(var i = 0; i < genreList.length; i++) { 
+                %>
+                  <span class="detail-genre"><%= genreList[i] %></span>
+                <% } %>
+              </div>
+              
+              <div class="detail-actions">
+                <button class="watch-now-btn">
+                  <span class="play-symbol">▶</span> Watch Now
+                </button>
+                <button class="add-to-list-btn">
+                  <span class="plus-symbol">+</span> My List
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-description-section">
+        <div class="description-container">
+          <h3 class="section-heading">About the Movie</h3>
+          <p class="movie-synopsis"><%= movie.description %></p>
+        </div>
+        
+        <div class="movie-details-info">
+          <div class="info-row">
+            <span class="info-label">Release Year</span>
+            <span class="info-value"><%= movie.year %></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Genres</span>
+            <span class="info-value">
+              <% 
+                for(var i = 0; i < genreList.length; i++) { 
+                  if(i > 0) { %>
+                    , 
+                  <% } %>
+                  <%= genreList[i] %>
+                <% } %>
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Rating</span>
+            <span class="info-value">Not Rated</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Duration</span>
+            <span class="info-value">Coming Soon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="similar-section">
+        <h3 class="section-heading">You Might Also Like</h3>
+        <div class="similar-placeholder">
+          <p class="placeholder-text">More recommendations coming soon</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<%- include('footer') %>
